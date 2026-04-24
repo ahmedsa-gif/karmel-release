@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karmel Mall — Store Photo Release</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --gold: #d4a843;
+    --gold-light: #f0c96a;
+    --dark: #0f0e0c;
+    --dark2: #1c1a16;
+    --dark3: #2a2720;
+    --cream: #f5f0e8;
+    --muted: #8a8070;
+    --border: #3a3530;
+    --red: #c0392b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── Hero Header ───────────────────────────── */
+  .hero {
+    background: var(--dark2);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,168,67,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    letter-spacing: .15em;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(212,168,67,.3);
+  }
+
+  .hero-sub {
+    font-size: .75rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: .3rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(212,168,67,.12);
+    border: 1px solid rgba(212,168,67,.3);
+    border-radius: 2rem;
+    padding: .4rem 1rem;
+    font-size: .78rem;
+    color: var(--gold-light);
+    letter-spacing: .06em;
+  }
+
+  .hero-badge svg { width: 14px; height: 14px; fill: var(--gold); }
+
+  /* ── QR Panel ──────────────────────────────── */
+  .qr-panel {
+    background: var(--dark3);
+    border-bottom: 1px solid var(--border);
+    padding: 1.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .qr-text h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: .12em;
+    color: var(--gold);
+    margin-bottom: .2rem;
+  }
+
+  .qr-text p {
+    font-size: .78rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .link-row {
+    display: flex;
+    gap: .5rem;
+  }
+
+  .link-row input {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--cream);
+    padding: .45rem .75rem;
+    border-radius: 4px;
+    font-family: 'Outfit', sans-serif;
+    font-size: .78rem;
+    width: 260px;
+    max-width: 55vw;
+  }
+
+  .btn-copy {
+    background: var(--gold);
+    color: var(--dark);
+    border: none;
+    padding: .45rem 1rem;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 600;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: opacity .2s;
+  }
+  .btn-copy:hover { opacity: .85; }
+
+  #qrcode canvas, #qrcode img {
+    border: 4px solid var(--gold);
+    border-radius: 4px;
+    display: block;
+  }
+
+  /* ── Form Container ────────────────────────── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2.5rem 1.8rem 5rem;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 2rem;
+    animation: fadeUp .5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: .05s; }
+  .section:nth-child(2) { animation-delay: .1s; }
+  .section:nth-child(3) { animation-delay: .15s; }
+  .section:nth-child(4) { animation-delay: .2s; }
+  .section:nth-child(5) { animation-delay: .25s; }
+  .section:nth-child(6) { animation-delay: .3s; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .9rem;
+    letter-spacing: .2em;
+    color: var(--gold);
+    margin-bottom: .9rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    background: var(--gold);
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  /* Fields */
+  .field-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem;
+  }
+  .field-grid.one { grid-template-columns: 1fr; }
+
+  .field { display: flex; flex-direction: column; gap: .3rem; }
+
+  .field label {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .field input, .field textarea, .field select {
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .6rem .85rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: .9rem;
+    color: var(--cream);
+    transition: border-color .2s, background .2s;
+    width: 100%;
+  }
+
+  .field select option { background: var(--dark2); }
+
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--dark3);
+  }
+
+  .field textarea { resize: vertical; min-height: 72px; }
+
+  .req { color: var(--gold); }
+
+  /* Store checkboxes */
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: .6rem;
+  }
+
+  .store-item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .55rem .85rem;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    font-size: .86rem;
+    color: var(--cream);
+  }
+
+  .store-item:hover { border-color: var(--gold); background: var(--dark3); }
+  .store-item input[type="checkbox"] {
+    width: 14px; height: 14px;
+    accent-color: var(--gold);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .or-divider {
+    text-align: center;
+    font-size: .72rem;
+    color: var(--muted);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin: .8rem 0;
+  }
+
+  /* Usage rights */
+  .rights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+  }
+
+  .right-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    background: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: .65rem .85rem;
+    cursor: pointer;
+    transition: border-color .2s;
+    font-size: .84rem;
+  }
+
+  .right-item:hover { border-color: var(--gold); }
+  .right-item input { accent-color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+
+  .right-item-text strong {
+    display: block;
+    font-weight: 500;
+    font-size: .84rem;
+    color: var(--cream);
+  }
+
+  .right-item-text small {
+    font-size: .72rem;
+    color: var(--muted);
+  }
+
+  /* Legal */
+  .legal-box {
+    background: var(--dark2);
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.2rem;
+    font-size: .82rem;
+    line-height: 1.75;
+    color: #a09888;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .legal-box strong { color: var(--cream); font-weight: 500; }
+
+  /* Signature */
+  .sig-wrap {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+    position: relative;
+    cursor: crosshair;
+    overflow: hidden;
+  }
+
+  .sig-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 140px;
+    touch-action: none;
+  }
+
+  .sig-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    font-size: .72rem;
+    color: #ccc;
+    pointer-events: none;
+    font-style: italic;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .sig-actions { display: flex; gap: .6rem; margin-top: .5rem; }
+
+  .btn-clear {
+    font-size: .75rem;
+    padding: .35rem .85rem;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: 'Outfit', sans-serif;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-clear:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Submit */
+  .submit-row { display: flex; justify-content: center; margin-top: 2.5rem; }
+
+  .btn-submit {
+    background: var(--gold);
+    color: var(--dark);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: .15em;
+    padding: .85rem 3.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .2s, transform .1s, box-shadow .2s;
+    box-shadow: 0 4px 24px rgba(212,168,67,.2);
+  }
+  .btn-submit:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212,168,67,.35);
+  }
+
+  /* Success */
+  #success-screen {
+    display: none;
+    text-align: center;
+    padding: 5rem 2rem;
+    animation: fadeUp .6s ease;
+  }
+
+  .success-icon {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 2rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 0 40px rgba(212,168,67,.4);
+  }
+
+  #success-screen h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: .1em;
+    color: var(--gold);
+    margin-bottom: .8rem;
+  }
+
+  #success-screen p {
+    color: var(--muted);
+    font-size: .9rem;
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 520px) {
+    .field-grid, .rights-grid { grid-template-columns: 1fr; }
+    .qr-panel { flex-direction: column; text-align: center; }
+    .store-grid { grid-template-columns: 1fr 1fr; }
+    .hero-logo { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-logo">KARMEL MALL</div>
+  <div class="hero-sub">Minneapolis, Minnesota</div>
+  <div class="hero-badge">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    Store Photography Authorization
+  </div>
+</div>
+
+<!-- QR Panel -->
+<div class="qr-panel">
+  <div id="qrcode"></div>
+  <div class="qr-text">
+    <h3>Share This Form</h3>
+    <p>Store owners scan to sign from their phone</p>
+    <div class="link-row">
+      <input type="text" id="share-url" readonly>
+      <button class="btn-copy" onclick="copyLink()">Copy</button>
+    </div>
+  </div>
+</div>
+
+<!-- Form -->
+<div class="container">
+  <div id="form-wrap">
+    <form id="release-form" onsubmit="submitForm(event)">
+
+      <!-- Store Owner Info -->
+      <div class="section">
+        <div class="section-title">Store Owner / Representative</div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="owner-name" placeholder="Legal name" required>
+          </div>
+          <div class="field">
+            <label>Title / Role</label>
+            <input type="text" id="owner-role" placeholder="e.g. Owner, Manager">
+          </div>
+          <div class="field">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="owner-email" placeholder="store@email.com" required>
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" id="owner-phone" placeholder="(555) 000-0000">
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Info -->
+      <div class="section">
+        <div class="section-title">Store Information</div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Store / Business Name <span class="req">*</span></label>
+            <input type="text" id="store-name" placeholder="Your store name" required>
+          </div>
+          <div class="field">
+            <label>Store Number / Location</label>
+            <input type="text" id="store-number" placeholder="e.g. Unit 142, Level 2">
+          </div>
+          <div class="field">
+            <label>Business Category</label>
+            <select id="store-category">
+              <option value="">Select category</option>
+              <option>Clothing & Apparel</option>
+              <option>Food & Beverage</option>
+              <option>Electronics</option>
+              <option>Jewelry & Accessories</option>
+              <option>Beauty & Personal Care</option>
+              <option>Home & Decor</option>
+              <option>Sports & Fitness</option>
+              <option>Books & Entertainment</option>
+              <option>Services</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Photo Session Date <span class="req">*</span></label>
+            <input type="date" id="session-date" required>
+          </div>
+        </div>
+      </div>
+
+      <!-- What will be photographed -->
+      <div class="section">
+        <div class="section-title">What May Be Photographed</div>
+        <div class="store-grid">
+          <label class="store-item"><input type="checkbox" name="photo-scope" value="storefront"> Storefront / Exterior</label>
+          <label class="store-item"><input type="checkbox" name="photo-scope" value="interior"> Interior / Layout</label>
+          <label class="store-item"><input type="checkbox" name="photo-scope" value="products"> Products / Merchandise</label>
+          <label class="store-item"><input type="checkbox" name="photo-scope" value="displays"> Window Displays</label>
+          <label class="store-item"><input type="checkbox" name="photo-scope" value="signage"> Signage / Branding</label>
+          <label class="store-item"><input type="checkbox" name="photo-scope" value="staff"> Staff (with consent)</label>
+        </div>
+        <div class="or-divider">— additional notes —</div>
+        <div class="field">
+          <textarea id="photo-notes" placeholder="Any specific items to include or exclude from photography…"></textarea>
+        </div>
+      </div>
+
+      <!-- Usage Rights -->
+      <div class="section">
+        <div class="section-title">Authorized Usage</div>
+        <div class="rights-grid">
+          <label class="right-item">
+            <input type="checkbox" name="usage" value="app">
+            <div class="right-item-text">
+              <strong>Karmel Mall App</strong>
+              <small>In-app store listings & directory</small>
+            </div>
+          </label>
+          <label class="right-item">
+            <input type="checkbox" name="usage" value="social">
+            <div class="right-item-text">
+              <strong>Social Media</strong>
+              <small>Instagram, Facebook, TikTok</small>
+            </div>
+          </label>
+          <label class="right-item">
+            <input type="checkbox" name="usage" value="website">
+            <div class="right-item-text">
+              <strong>Website</strong>
+              <small>Karmel Mall website & blog</small>
+            </div>
+          </label>
+          <label class="right-item">
+            <input type="checkbox" name="usage" value="marketing">
+            <div class="right-item-text">
+              <strong>Marketing Materials</strong>
+              <small>Flyers, ads, promotions</small>
+            </div>
+          </label>
+          <label class="right-item">
+            <input type="checkbox" name="usage" value="press">
+            <div class="right-item-text">
+              <strong>Press & Media</strong>
+              <small>News coverage, editorials</small>
+            </div>
+          </label>
+          <label class="right-item">
+            <input type="checkbox" name="usage" value="all">
+            <div class="right-item-text">
+              <strong>All of the Above</strong>
+              <small>Full unrestricted use</small>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Legal -->
+      <div class="section">
+        <div class="section-title">Terms & Agreement</div>
+        <div class="legal-box">
+          I, the undersigned representative of the above-named store, hereby grant <strong>Karmel Mall</strong> and its authorized photographers the right to photograph the store premises, merchandise, signage, and related elements as indicated above. I authorize Karmel Mall to use these photographs for the purposes checked, including but not limited to the <strong>Karmel Mall app</strong>, promotional materials, and digital platforms. I confirm I have the authority to grant this release on behalf of this business. This release is granted without monetary compensation and is valid for as long as the store operates within Karmel Mall, unless revoked in writing with 30 days' notice.
+        </div>
+      </div>
+
+      <!-- Signature -->
+      <div class="section">
+        <div class="section-title">Authorized Signature <span class="req">*</span></div>
+        <div class="sig-wrap">
+          <canvas id="sig-canvas"></canvas>
+          <div class="sig-hint">Sign with finger or mouse</div>
+        </div>
+        <div class="sig-actions">
+          <button type="button" class="btn-clear" onclick="clearSig()">✕ Clear</button>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-submit">Submit Release</button>
+      </div>
+    </form>
+
+    <!-- Success -->
+    <div id="success-screen">
+      <div class="success-icon">✓</div>
+      <h2>Release Submitted</h2>
+      <p>Thank you! Your store's photo release has been recorded by Karmel Mall. Our photography team will be in touch before the session.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Date defaults
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('session-date').value = today;
+
+  // QR Code
+  const pageUrl = window.location.href.split('#')[0];
+  document.getElementById('share-url').value = pageUrl;
+  new QRCode(document.getElementById('qrcode'), {
+    text: pageUrl,
+    width: 110,
+    height: 110,
+    colorDark: '#0f0e0c',
+    colorLight: '#d4a843',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  function copyLink() {
+    const inp = document.getElementById('share-url');
+    inp.select();
+    document.execCommand('copy');
+    const btn = document.querySelector('.btn-copy');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  }
+
+  // "All of the above" logic
+  document.querySelector('input[value="all"]').addEventListener('change', function() {
+    document.querySelectorAll('input[name="usage"]').forEach(c => c.checked = this.checked);
+  });
+
+  // Signature pad
+  const canvas = document.getElementById('sig-canvas');
+  const ctx = canvas.getContext('2d');
+  let drawing = false, hasSig = false;
+
+  function resizeCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    canvas.width = rect.width * ratio;
+    canvas.height = 140 * ratio;
+    ctx.scale(ratio, ratio);
+    ctx.strokeStyle = '#1a1a1a';
+    ctx.lineWidth = 2.5;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  }
+  resizeCanvas();
+  window.addEventListener('resize', () => { resizeCanvas(); hasSig = false; });
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const src = e.touches ? e.touches[0] : e;
+    return { x: src.clientX - rect.left, y: src.clientY - rect.top };
+  }
+
+  canvas.addEventListener('mousedown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+  canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); hasSig = true; });
+  canvas.addEventListener('mouseup', () => drawing = false);
+  canvas.addEventListener('mouseleave', () => drawing = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); hasSig = true; }, { passive: false });
+  canvas.addEventListener('touchend', () => drawing = false);
+
+  function clearSig() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasSig = false;
+  }
+
+  // Submit
+  function submitForm(e) {
+    e.preventDefault();
+    if (!hasSig) { alert('Please sign the release form before submitting.'); return; }
+
+    const data = {
+      ownerName: document.getElementById('owner-name').value,
+      storeName: document.getElementById('store-name').value,
+      storeNumber: document.getElementById('store-number').value,
+      email: document.getElementById('owner-email').value,
+      phone: document.getElementById('owner-phone').value,
+      sessionDate: document.getElementById('session-date').value,
+      category: document.getElementById('store-category').value,
+      photoScope: [...document.querySelectorAll('input[name="photo-scope"]:checked')].map(c => c.value),
+      usage: [...document.querySelectorAll('input[name="usage"]:checked')].map(c => c.value),
+      notes: document.getElementById('photo-notes').value,
+      signatureDataUrl: canvas.toDataURL(),
+      submittedAt: new Date().toISOString()
+    };
+
+    console.log('Karmel Mall Release Submitted:', data);
+    // → POST to your backend / Airtable / Google Sheets here
+
+    document.getElementById('release-form').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
